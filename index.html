@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" data-voltar>Central de Utilidades</a>
+    <nav>
+      <a href="#inicio" data-voltar>Início</a>
+      <a href="#ferramentas" data-voltar>Ferramentas</a>
+      <a href="#sobre" data-voltar>Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero" id="inicio">
+        <h1>Central de Utilidades</h1>
+        <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+      </div>
+
+      <div class="cartoes" id="ferramentas">
+        <article class="cartao c-azul">
+          <h2>Calculadora de Descontos</h2>
+          <p>Descubra quanto você economiza em uma compra.</p>
+          <button class="btn" data-abrir="descontos">Calcular desconto</button>
+        </article>
+        <article class="cartao c-verde">
+          <h2>Calculadora de Parcelas</h2>
+          <p>Calcule o valor das parcelas de uma compra.</p>
+          <button class="btn" data-abrir="parcelas">Calcular parcelas</button>
+        </article>
+        <article class="cartao c-roxo">
+          <h2>Simulador de Investimentos</h2>
+          <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+          <button class="btn" data-abrir="investimentos">Simular investimento</button>
+        </article>
+        <article class="cartao c-laranja">
+          <h2>Divisor de Despesas</h2>
+          <p>Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+          <button class="btn" data-abrir="despesas">Dividir despesas</button>
+        </article>
+      </div>
+
+      <section class="sobre" id="sobre">
+        <h2>Sobre</h2>
+        <p>Projeto Integrador de Programação Web I (IF Sudeste MG, Campus Barbacena). Feito com HTML, CSS e JavaScript, sem bibliotecas externas.</p>
+      </section>
+    </section>
+
+    <!-- DESCONTOS -->
+    <section class="ferramenta" id="descontos" hidden>
+      <button class="voltar" data-voltar>← Voltar para as ferramentas</button>
+      <div class="painel">
+        <form id="form-descontos" novalidate>
+          <h2>Calculadora de Descontos</h2>
+          <label for="d-preco">Preço original (R$)</label>
+          <input id="d-preco" type="number" step="0.01" min="0" placeholder="Ex.: 200,00">
+          <label for="d-perc">Desconto (%)</label>
+          <input id="d-perc" type="number" step="0.01" min="0" max="100" placeholder="Ex.: 15">
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Calcular desconto</button>
+        </form>
+        <div class="resultado" aria-live="polite"><p class="vazio">Preencha os campos para ver o resultado.</p></div>
+      </div>
+    </section>
+
+    <!-- PARCELAS -->
+    <section class="ferramenta" id="parcelas" hidden>
+      <button class="voltar" data-voltar>← Voltar para as ferramentas</button>
+      <div class="painel">
+        <form id="form-parcelas" novalidate>
+          <h2>Calculadora de Parcelas</h2>
+          <label for="p-total">Valor total da compra (R$)</label>
+          <input id="p-total" type="number" step="0.01" min="0" placeholder="Ex.: 1200,00">
+          <label for="p-qtd">Quantidade de parcelas</label>
+          <input id="p-qtd" type="number" step="1" min="1" placeholder="Ex.: 6">
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Calcular parcelas</button>
+        </form>
+        <div class="resultado" aria-live="polite"><p class="vazio">Preencha os campos para ver o resultado.</p></div>
+      </div>
+    </section>
+
+    <!-- INVESTIMENTOS -->
+    <section class="ferramenta" id="investimentos" hidden>
+      <button class="voltar" data-voltar>← Voltar para as ferramentas</button>
+      <div class="painel">
+        <form id="form-investimentos" novalidate>
+          <h2>Simulador de Investimentos</h2>
+          <div class="duas">
+            <div>
+              <label for="i-inicial">Investimento inicial (R$)</label>
+              <input id="i-inicial" type="number" step="0.01" min="0" placeholder="1000,00">
+            </div>
+            <div>
+              <label for="i-aporte">Aporte mensal (R$)</label>
+              <input id="i-aporte" type="number" step="0.01" min="0" placeholder="200,00">
+            </div>
+            <div>
+              <label for="i-taxa">Taxa de rendimento mensal (%)</label>
+              <input id="i-taxa" type="number" step="0.01" min="0" placeholder="1,00">
+            </div>
+            <div>
+              <label for="i-meses">Período (meses)</label>
+              <input id="i-meses" type="number" step="1" min="1" placeholder="12">
+            </div>
+          </div>
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Simular investimento</button>
+        </form>
+        <div class="resultado" aria-live="polite"><p class="vazio">Preencha os campos para ver o resultado.</p></div>
+      </div>
+    </section>
+
+    <!-- DESPESAS -->
+    <section class="ferramenta" id="despesas" hidden>
+      <button class="voltar" data-voltar>← Voltar para as ferramentas</button>
+      <div class="painel">
+        <div>
+          <h2>Divisor de Despesas</h2>
+          <form id="form-despesa" novalidate>
+            <label for="e-desc">Descrição</label>
+            <input id="e-desc" type="text" placeholder="Ex.: Almoço">
+            <label for="e-valor">Valor (R$)</label>
+            <input id="e-valor" type="number" step="0.01" min="0" placeholder="Ex.: 80,00">
+            <p class="erro" role="alert" id="erro-despesa"></p>
+            <button class="btn sec" type="submit">Adicionar despesa</button>
+          </form>
+          <ul class="lista" id="lista-despesas"></ul>
+          <form id="form-divisao" novalidate>
+            <label for="e-pessoas">Quantidade de pessoas</label>
+            <input id="e-pessoas" type="number" step="1" min="1" value="2">
+            <p class="erro" role="alert" id="erro-divisao"></p>
+          </form>
+        </div>
+        <div class="resultado" id="res-despesas" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">© 2026 – Central de Utilidades</footer>
+</body>
+</html>
